@@ -83,6 +83,8 @@ def bpmn(lang):
         if id=='Assess': attrs['default']='Flow_Assess_Revise'
         if id=='Revise': attrs['default']='Flow_Revise_Stop'
         e=elem(process,'bpmn:'+kind,attrs)
+        if id in ['Model','Options']:
+            elem(e,'bpmn:documentation',value='For a full ARIZ request use the detailed descriptive map at ../skills/triz/assets/ariz.bpmn and the 40-step route at ../skills/triz/references/ariz.md. The general process remains applicable to simpler methods.')
         for a,b,_,_ in flows:
             if b==id: elem(e,'bpmn:incoming',value=f'Flow_{a}_{b}')
             if a==id: elem(e,'bpmn:outgoing',value=f'Flow_{a}_{b}')

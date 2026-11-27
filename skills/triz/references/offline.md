@@ -15,7 +15,10 @@ session must be offline; a cloud chat still needs its own connection.
 | Select classical technical parameters | [parameters.csv](parameters.csv) | Improving row and worsening column, with rationale |
 | Look up a matrix cell | [matrix.csv](matrix.csv) | The actual cell in the bundled classical transcription |
 | Model substances and fields; select from all 76 standards | [standards.md](standards.md) | Applicable transformation and its physical preconditions |
-| Work through a difficult problem; effects, imagination, evolution | [advanced.md](advanced.md) | An explicitly adapted ARIZ route or a mechanism to test |
+| Complete ARIZ step route | [ariz.md](ariz.md), [record](ariz-record.md) | All 40 numbered steps, justified branches and visible blockers |
+| Conflict and separation tables | [ariz-tables.md](ariz-tables.md) | Nine conflict models and eleven physical transformations |
+| Function-to-effect search and analogies | [effects.md](effects.md), [analogies](ariz-analogies.md) | 32 mechanism cards and five original teaching cases |
+| Additional effects, imagination and evolution | [advanced.md](advanced.md) | Operating limits and search prompts |
 | Record the result | [worksheet.md](worksheet.md) | Reusable analysis and experiment record |
 
 Read sections on demand. Do not load the full matrix or all examples into every
@@ -47,10 +50,16 @@ state both parameter numbers and names. Matrix 2003 is not bundled.
 ## Scope and limits
 
 This is a self-contained practical toolkit, not an exhaustive encyclopedia of
-every TRIZ school, scientific effect or industrial technology. The advanced
-route is an original adaptation, not a verbatim canonical ARIZ edition. State
-that distinction whenever using it. A formal full ARIZ run requires the chosen
-canonical edition to be supplied; do not silently substitute the adaptation.
+every TRIZ school, scientific effect or industrial technology. The ARIZ working
+route covers all 40 numbered steps in original instructional wording, with local
+supporting references; it does not reproduce the canonical publication. Exact
+source wording requires a lawfully supplied edition. The Foundation's full-work
+republication terms are linked in [ariz.md](ariz.md).
+
+Step 7.3 is a separate evidence requirement: supply a dated local patent corpus
+or mark it blocked. Do not interpret the local methods package as a patent database.
+All other evidence-dependent conclusions likewise retain their actual status. Online
+access is not required by the procedure, but missing evidence cannot be fabricated.
 
 Offline work cannot verify fresh prices, patents, regulations, material data or
 new research. Use supplied evidence, identify what must be checked, and keep

@@ -160,7 +160,7 @@ The diagram separates the problem owner, analyst and test participant. One perso
 
 ## 08. Working with an AI agent
 
-Give the agent `SKILL.md` and the files in `references`. If the tool supports Skills installation, add the `triz` folder using its supported mechanism. In an ordinary chat, attach the files or paste the instructions. Copy the complete skill folder, including references and licenses. All 40 principles, the classical 39 × 39 matrix, 76 standards and an adapted ARIZ route are available locally; no library or internet is needed to use them. The [offline reference map](../skills/triz/references/offline.md) explains file selection and scope. For a fully offline session, the AI itself must run locally.
+Give the agent `SKILL.md` and the files in `references`. If the tool supports Skills installation, add the `triz` folder using its supported mechanism. In an ordinary chat, attach the files or paste the instructions. Copy the complete skill folder, including references and licenses. All 40 principles, the classical 39 × 39 matrix, 76 standards and a complete 40-step ARIZ-85C working route are available locally; no library or internet is needed to use them. The [offline reference map](../skills/triz/references/offline.md) explains file selection and scope. For a fully offline session, the AI itself must run locally.
 
 Starting prompt:
 
@@ -169,6 +169,8 @@ Starting prompt:
 If the agent immediately produces many ideas, ask which requirement each one preserves. If it names a principle, ask for the concrete change. If it proposes an experiment, ask what observation would disprove the hypothesis.
 
 A useful result can be handed to another person: the inputs, unknowns, mechanism, constraints and next action are clear. Use an approved environment for confidential material. The skill itself does not require an external service.
+
+For a step-by-step ARIZ-85C analysis, use the [offline walkthrough instructions](ariz.en.md). They explain the modes, all 40 ledger entries and local references. Step 7.3 requires local patent evidence; without it, that check remains blocked.
 
 ## 09. Worksheet
 

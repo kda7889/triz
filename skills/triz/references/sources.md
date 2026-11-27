@@ -14,7 +14,7 @@ Selected and checked on 27 November 2026. This is a curated starting point, not 
 | Source | Use in this toolkit |
 |---|---|
 | [Official Altshuller Foundation: TRIZ](https://www.altshuller.ru/triz/) | Original Russian methodological texts and bibliography |
-| [ARIZ-85-V: conflict models](https://www.altshuller.ru/triz/ariz85v-t1.asp) | Distinguishing useful, harmful and missing interactions; consult the canonical material for a full ARIZ run |
+| [ARIZ-85-V: conflict models](https://www.altshuller.ru/triz/ariz85v-t1.asp) | Canonical conflict classification; the local [40-step working route](ariz.md) provides independent offline instructions |
 | [Altshuller Institute: TRIZ and Body of Knowledge](https://aitriz.org/pages/triz) | Terminology and the scope of the discipline beyond the forty principles |
 | [MATRIZ Knowledge Base](https://wiki.matriz.org/) | Current structured reference; identification, solution and substantiation of problems |
 | [MATRIZ: problem identification](https://wiki.matriz.org/docs/triz/problem-solving-tools-5807/) | Function, cost, flow and cause-effect analysis; selection by project goal |

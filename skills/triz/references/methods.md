@@ -59,7 +59,7 @@ Explore subsystem, system and supersystem in the past, present and future. Defin
 
 - **Function-oriented search:** generalise the required function, search other fields, then check materials, scale, energy, cost and operating environment. A biological analogy is not a verified engineering mechanism.
 - **Substance-field analysis:** model the interacting substances and field, identify the interaction defect, and consult the local [76 standards](standards.md). In a business conversation, do not relabel people as substances to manufacture scientific precision.
-- **ARIZ:** for difficult inventive problems use the local [adapted ARIZ-85-V route](advanced.md) (often called ARIZ-85-C in English), preserving its dependencies and explicit scope. It involves structured reformulation and resource analysis. Read the canonical edition before claiming a formal full run.
+- **ARIZ:** for difficult inventive problems follow the [complete 40-step working route](ariz.md), preserving numbered steps, conditional paths and evidence gaps. ARIZ-85-V is commonly called ARIZ-85-C in English. The implementation is original wording, not a reprint of the canonical publication.
 - **Evolution trends:** use as hypotheses about opportunities. Validate the market and operating constraints; a trend does not predict a launch date or commercial success.
 
 ## 8. Evidence and decision

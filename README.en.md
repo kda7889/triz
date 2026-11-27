@@ -4,7 +4,7 @@
 
 **Danila Kolesnikov · engineer and entrepreneur**
 
-[Русский](README.md) · [Guide](docs/guide.en.md) · [PDF](docs/guide.en.pdf) · [Skill](skills/triz/SKILL.md)
+[Русский](README.md) · [Guide](docs/guide.en.md) · [PDF](docs/guide.en.pdf) · [Skill](skills/triz/SKILL.md) · [Full ARIZ route](docs/ariz.en.md)
 
 I put this toolkit together for my own work and decided to share it. It provides a way to examine difficult problems, identify contradictions and turn ideas into testable solutions in engineering, business, advertising and everyday life.
 
@@ -20,9 +20,9 @@ The instructions are plain Markdown and independent of any AI provider. For agen
 
 ## Offline use
 
-Copy the entire `skills/triz` folder: instructions, references, optional script and licenses. It includes all 40 inventive principles, the classical 39 × 39 matrix, 76 standard solutions, problem framing, resources, separation and an adapted ARIZ route. The [offline reference map](skills/triz/references/offline.md) explains which file to use. The skill needs no library, API credentials or external service. For a fully offline session, the AI itself must also run locally.
+Copy the entire `skills/triz` folder: instructions, references, optional script and licenses. It includes all 40 inventive principles, the classical 39 × 39 matrix, 76 standard solutions, problem framing, resources, separation and a complete 40-step ARIZ-85C working route. The [offline reference map](skills/triz/references/offline.md) explains which file to use. The skill needs no library, API credentials or external service. For a fully offline session, the AI itself must also run locally.
 
-This is a practical toolkit, not an encyclopedia of every TRIZ school. The ARIZ route is explicitly an adaptation. Fresh external facts and real outcomes still need verification.
+This is a practical toolkit, not an encyclopedia of every TRIZ school. All 40 ARIZ steps have independently written working instructions, branches and returns; Altshuller's original publication is not reproduced. The novelty check requires local patent evidence and remains blocked without it. Fresh external facts and real outcomes still need verification.
 
 ## Contents
 

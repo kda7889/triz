@@ -29,11 +29,13 @@
       <bpmn:outgoing>Flow_Frame_Model</bpmn:outgoing>
     </bpmn:task>
     <bpmn:task id="Model" name="Build the problem model">
+      <bpmn:documentation>For a full ARIZ request use the detailed descriptive map at ../skills/triz/assets/ariz.bpmn and the 40-step route at ../skills/triz/references/ariz.md. The general process remains applicable to simpler methods.</bpmn:documentation>
       <bpmn:incoming>Flow_Frame_Model</bpmn:incoming>
       <bpmn:outgoing>Flow_Model_Options</bpmn:outgoing>
       <bpmn:incoming>Flow_Revise_Model</bpmn:incoming>
     </bpmn:task>
     <bpmn:task id="Options" name="Develop alternatives">
+      <bpmn:documentation>For a full ARIZ request use the detailed descriptive map at ../skills/triz/assets/ariz.bpmn and the 40-step route at ../skills/triz/references/ariz.md. The general process remains applicable to simpler methods.</bpmn:documentation>
       <bpmn:incoming>Flow_Model_Options</bpmn:incoming>
       <bpmn:outgoing>Flow_Options_Select</bpmn:outgoing>
     </bpmn:task>

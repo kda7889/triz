@@ -1,0 +1,408 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_ARIZ" targetNamespace="https://github.com/kda7889/triz/ariz">
+  <bpmn:process id="Process_ARIZ" name="ARIZ-85C working route" isExecutable="false">
+    <bpmn:documentation>Descriptive implementation of the numbered ARIZ route, not the original publication or an executable workflow. See ../references/ariz.md for all 40 steps and the record. Early exits require a concrete technical concept. Step 7.3 remains blocked without patent evidence; End means record reviewed, not novelty or performance proved. Revisions invalidate dependent results. This detailed map supports Model/Options in models/problem-solving.*.bpmn.</bpmn:documentation>
+    <bpmn:startEvent id="Start" name="ARIZ task">
+      <bpmn:outgoing>Flow_Start_P1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="P1" name="1.1–1.7&#10;Build model; check standards">
+      <bpmn:incoming>Flow_Start_P1</bpmn:incoming>
+      <bpmn:outgoing>Flow_P1_G1</bpmn:outgoing>
+      <bpmn:incoming>Flow_Restart_P1</bpmn:incoming>
+      <bpmn:incoming>Flow_G7_P1</bpmn:incoming>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G1" name="Concept at 1.7?" default="Flow_G1_P2">
+      <bpmn:incoming>Flow_P1_G1</bpmn:incoming>
+      <bpmn:outgoing>Flow_G1_P2</bpmn:outgoing>
+      <bpmn:outgoing>Flow_G1_P7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="P2" name="2.1–2.3&#10;Zone, time, resources">
+      <bpmn:incoming>Flow_G1_P2</bpmn:incoming>
+      <bpmn:outgoing>Flow_P2_P3</bpmn:outgoing>
+      <bpmn:incoming>Flow_P1Alternative_P2</bpmn:incoming>
+    </bpmn:task>
+    <bpmn:task id="P3" name="3.1–3.6&#10;Physical task; check standards">
+      <bpmn:incoming>Flow_P2_P3</bpmn:incoming>
+      <bpmn:outgoing>Flow_P3_G3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G3" name="Concept at 3.6?" default="Flow_G3_P4">
+      <bpmn:incoming>Flow_P3_G3</bpmn:incoming>
+      <bpmn:outgoing>Flow_G3_P4</bpmn:outgoing>
+      <bpmn:outgoing>Flow_G3_P7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="P4" name="4.1–4.7&#10;Mobilise resources">
+      <bpmn:incoming>Flow_G3_P4</bpmn:incoming>
+      <bpmn:outgoing>Flow_P4_G4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G4" name="Concept after 4.7?" default="Flow_G4_P5">
+      <bpmn:incoming>Flow_P4_G4</bpmn:incoming>
+      <bpmn:outgoing>Flow_G4_P5</bpmn:outgoing>
+      <bpmn:outgoing>Flow_G4_P7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="P5" name="5.1–5.4&#10;Consult local knowledge fund">
+      <bpmn:incoming>Flow_G4_P5</bpmn:incoming>
+      <bpmn:outgoing>Flow_P5_G6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G6" name="Physical answer?" default="Flow_G6_Reframe">
+      <bpmn:incoming>Flow_P5_G6</bpmn:incoming>
+      <bpmn:outgoing>Flow_G6_Realise</bpmn:outgoing>
+      <bpmn:outgoing>Flow_G6_Reframe</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Realise" name="6.1&#10;Draw technical concept">
+      <bpmn:incoming>Flow_G6_Realise</bpmn:incoming>
+      <bpmn:outgoing>Flow_Realise_P7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="P7" name="7.1–7.2&#10;Simplify; challenge answer">
+      <bpmn:documentation>Unknown empirical or patent evidence stays blocked in the ledger. A concept or reviewed record is not validated implementation.</bpmn:documentation>
+      <bpmn:incoming>Flow_Realise_P7</bpmn:incoming>
+      <bpmn:outgoing>Flow_P7_G7</bpmn:outgoing>
+      <bpmn:incoming>Flow_G1_P7</bpmn:incoming>
+      <bpmn:incoming>Flow_G3_P7</bpmn:incoming>
+      <bpmn:incoming>Flow_G4_P7</bpmn:incoming>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G7" name="Quality checks pass?" default="Flow_G7_Pending">
+      <bpmn:incoming>Flow_P7_G7</bpmn:incoming>
+      <bpmn:outgoing>Flow_G7_Evidence</bpmn:outgoing>
+      <bpmn:outgoing>Flow_G7_P1</bpmn:outgoing>
+      <bpmn:outgoing>Flow_G7_Pending</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Pending" name="Keep 7.2 blocked; plan evidence">
+      <bpmn:incoming>Flow_G7_Pending</bpmn:incoming>
+      <bpmn:outgoing>Flow_Pending_Evidence</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Evidence" name="7.3–7.4&#10;Patent evidence; remaining tasks">
+      <bpmn:documentation>Unknown empirical or patent evidence stays blocked in the ledger. A concept or reviewed record is not validated implementation.</bpmn:documentation>
+      <bpmn:incoming>Flow_G7_Evidence</bpmn:incoming>
+      <bpmn:outgoing>Flow_Evidence_P8</bpmn:outgoing>
+      <bpmn:incoming>Flow_Pending_Evidence</bpmn:incoming>
+    </bpmn:task>
+    <bpmn:task id="P8" name="8.1–8.3&#10;Supersystem; transfer">
+      <bpmn:incoming>Flow_Evidence_P8</bpmn:incoming>
+      <bpmn:outgoing>Flow_P8_P9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="P9" name="9.1–9.2&#10;Audit route; record learning">
+      <bpmn:incoming>Flow_P8_P9</bpmn:incoming>
+      <bpmn:outgoing>Flow_P9_End</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End" name="Record reviewed; list blockers">
+      <bpmn:documentation>Unknown empirical or patent evidence stays blocked in the ledger. A concept or reviewed record is not validated implementation.</bpmn:documentation>
+      <bpmn:incoming>Flow_P9_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Reframe" name="6.2–6.4&#10;Split tasks / switch conflict / widen system">
+      <bpmn:incoming>Flow_G6_Reframe</bpmn:incoming>
+      <bpmn:outgoing>Flow_Reframe_Restart</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Restart" name="Next justified revision?" default="Flow_Restart_Unresolved">
+      <bpmn:incoming>Flow_Reframe_Restart</bpmn:incoming>
+      <bpmn:outgoing>Flow_Restart_P1</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Restart_P1Alternative</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Restart_Unresolved</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="P1Alternative" name="1.4–1.7&#10;Other conflict; rebuild model">
+      <bpmn:incoming>Flow_Restart_P1Alternative</bpmn:incoming>
+      <bpmn:outgoing>Flow_P1Alternative_P2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Unresolved" name="Unresolved; evidence needed">
+      <bpmn:incoming>Flow_Restart_Unresolved</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_Start_P1" sourceRef="Start" targetRef="P1" name="" />
+    <bpmn:sequenceFlow id="Flow_P1_G1" sourceRef="P1" targetRef="G1" name="" />
+    <bpmn:sequenceFlow id="Flow_G1_P2" sourceRef="G1" targetRef="P2" name="No" />
+    <bpmn:sequenceFlow id="Flow_P2_P3" sourceRef="P2" targetRef="P3" name="" />
+    <bpmn:sequenceFlow id="Flow_P3_G3" sourceRef="P3" targetRef="G3" name="" />
+    <bpmn:sequenceFlow id="Flow_G3_P4" sourceRef="G3" targetRef="P4" name="No" />
+    <bpmn:sequenceFlow id="Flow_P4_G4" sourceRef="P4" targetRef="G4" name="" />
+    <bpmn:sequenceFlow id="Flow_G4_P5" sourceRef="G4" targetRef="P5" name="No" />
+    <bpmn:sequenceFlow id="Flow_P5_G6" sourceRef="P5" targetRef="G6" name="" />
+    <bpmn:sequenceFlow id="Flow_G6_Realise" sourceRef="G6" targetRef="Realise" name="Yes" />
+    <bpmn:sequenceFlow id="Flow_Realise_P7" sourceRef="Realise" targetRef="P7" name="" />
+    <bpmn:sequenceFlow id="Flow_P7_G7" sourceRef="P7" targetRef="G7" name="" />
+    <bpmn:sequenceFlow id="Flow_G7_Evidence" sourceRef="G7" targetRef="Evidence" name="Yes" />
+    <bpmn:sequenceFlow id="Flow_Evidence_P8" sourceRef="Evidence" targetRef="P8" name="" />
+    <bpmn:sequenceFlow id="Flow_P8_P9" sourceRef="P8" targetRef="P9" name="" />
+    <bpmn:sequenceFlow id="Flow_P9_End" sourceRef="P9" targetRef="End" name="" />
+    <bpmn:sequenceFlow id="Flow_G1_P7" sourceRef="G1" targetRef="P7" name="Yes; optional further analysis" />
+    <bpmn:sequenceFlow id="Flow_G3_P7" sourceRef="G3" targetRef="P7" name="Yes; optional further analysis" />
+    <bpmn:sequenceFlow id="Flow_G4_P7" sourceRef="G4" targetRef="P7" name="Yes" />
+    <bpmn:sequenceFlow id="Flow_G6_Reframe" sourceRef="G6" targetRef="Reframe" name="No" />
+    <bpmn:sequenceFlow id="Flow_Reframe_Restart" sourceRef="Reframe" targetRef="Restart" name="" />
+    <bpmn:sequenceFlow id="Flow_Restart_P1" sourceRef="Restart" targetRef="P1" name="Split / wider boundary" />
+    <bpmn:sequenceFlow id="Flow_Restart_P1Alternative" sourceRef="Restart" targetRef="P1Alternative" name="Other conflict" />
+    <bpmn:sequenceFlow id="Flow_P1Alternative_P2" sourceRef="P1Alternative" targetRef="P2" name="" />
+    <bpmn:sequenceFlow id="Flow_Restart_Unresolved" sourceRef="Restart" targetRef="Unresolved" name="No useful revision" />
+    <bpmn:sequenceFlow id="Flow_G7_P1" sourceRef="G7" targetRef="P1" name="Failed; return to 1.1" />
+    <bpmn:sequenceFlow id="Flow_G7_Pending" sourceRef="G7" targetRef="Pending" name="Unknown" />
+    <bpmn:sequenceFlow id="Flow_Pending_Evidence" sourceRef="Pending" targetRef="Evidence" name="Planning only" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_ARIZ">
+    <bpmndi:BPMNPlane id="Plane_ARIZ" bpmnElement="Process_ARIZ">
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="382" y="30" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="332" y="76" width="165" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_di" bpmnElement="P1">
+        <dc:Bounds x="300" y="110" width="200" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G1_di" bpmnElement="G1" isMarkerVisible="true">
+        <dc:Bounds x="375" y="235" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="190" y="243" width="165" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P2_di" bpmnElement="P2">
+        <dc:Bounds x="300" y="335" width="200" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P3_di" bpmnElement="P3">
+        <dc:Bounds x="300" y="460" width="200" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G3_di" bpmnElement="G3" isMarkerVisible="true">
+        <dc:Bounds x="375" y="585" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="190" y="593" width="165" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P4_di" bpmnElement="P4">
+        <dc:Bounds x="300" y="685" width="200" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G4_di" bpmnElement="G4" isMarkerVisible="true">
+        <dc:Bounds x="375" y="810" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="190" y="818" width="165" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P5_di" bpmnElement="P5">
+        <dc:Bounds x="300" y="910" width="200" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G6_di" bpmnElement="G6" isMarkerVisible="true">
+        <dc:Bounds x="375" y="1035" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="190" y="1043" width="165" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Realise_di" bpmnElement="Realise">
+        <dc:Bounds x="300" y="1135" width="200" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P7_di" bpmnElement="P7">
+        <dc:Bounds x="300" y="1270" width="200" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G7_di" bpmnElement="G7" isMarkerVisible="true">
+        <dc:Bounds x="375" y="1395" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="190" y="1403" width="165" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pending_di" bpmnElement="Pending">
+        <dc:Bounds x="680" y="1380" width="200" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Evidence_di" bpmnElement="Evidence">
+        <dc:Bounds x="300" y="1495" width="200" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P8_di" bpmnElement="P8">
+        <dc:Bounds x="300" y="1620" width="200" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P9_di" bpmnElement="P9">
+        <dc:Bounds x="300" y="1745" width="200" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_di" bpmnElement="End">
+        <dc:Bounds x="382" y="1880" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="332" y="1926" width="165" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Reframe_di" bpmnElement="Reframe">
+        <dc:Bounds x="1020" y="1020" width="220" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Restart_di" bpmnElement="Restart" isMarkerVisible="true">
+        <dc:Bounds x="1105" y="1170" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="920" y="1178" width="165" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1Alternative_di" bpmnElement="P1Alternative">
+        <dc:Bounds x="1020" y="685" width="220" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Unresolved_di" bpmnElement="Unresolved">
+        <dc:Bounds x="1420" y="1177" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1370" y="1223" width="165" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_Start_P1_di" bpmnElement="Flow_Start_P1">
+        <di:waypoint x="400" y="66" />
+        <di:waypoint x="400" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P1_G1_di" bpmnElement="Flow_P1_G1">
+        <di:waypoint x="400" y="190" />
+        <di:waypoint x="400" y="235" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G1_P2_di" bpmnElement="Flow_G1_P2">
+        <di:waypoint x="400" y="285" />
+        <di:waypoint x="400" y="335" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="415" y="293" width="180" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P2_P3_di" bpmnElement="Flow_P2_P3">
+        <di:waypoint x="400" y="415" />
+        <di:waypoint x="400" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P3_G3_di" bpmnElement="Flow_P3_G3">
+        <di:waypoint x="400" y="540" />
+        <di:waypoint x="400" y="585" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G3_P4_di" bpmnElement="Flow_G3_P4">
+        <di:waypoint x="400" y="635" />
+        <di:waypoint x="400" y="685" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="415" y="643" width="180" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P4_G4_di" bpmnElement="Flow_P4_G4">
+        <di:waypoint x="400" y="765" />
+        <di:waypoint x="400" y="810" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G4_P5_di" bpmnElement="Flow_G4_P5">
+        <di:waypoint x="400" y="860" />
+        <di:waypoint x="400" y="910" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="415" y="868" width="180" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P5_G6_di" bpmnElement="Flow_P5_G6">
+        <di:waypoint x="400" y="990" />
+        <di:waypoint x="400" y="1035" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G6_Realise_di" bpmnElement="Flow_G6_Realise">
+        <di:waypoint x="400" y="1085" />
+        <di:waypoint x="400" y="1135" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="415" y="1093" width="180" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Realise_P7_di" bpmnElement="Flow_Realise_P7">
+        <di:waypoint x="400" y="1215" />
+        <di:waypoint x="400" y="1270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P7_G7_di" bpmnElement="Flow_P7_G7">
+        <di:waypoint x="400" y="1350" />
+        <di:waypoint x="400" y="1395" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G7_Evidence_di" bpmnElement="Flow_G7_Evidence">
+        <di:waypoint x="400" y="1445" />
+        <di:waypoint x="400" y="1495" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="415" y="1453" width="180" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Evidence_P8_di" bpmnElement="Flow_Evidence_P8">
+        <di:waypoint x="400" y="1575" />
+        <di:waypoint x="400" y="1620" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P8_P9_di" bpmnElement="Flow_P8_P9">
+        <di:waypoint x="400" y="1700" />
+        <di:waypoint x="400" y="1745" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P9_End_di" bpmnElement="Flow_P9_End">
+        <di:waypoint x="400" y="1825" />
+        <di:waypoint x="400" y="1880" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G1_P7_di" bpmnElement="Flow_G1_P7">
+        <di:waypoint x="425" y="260" />
+        <di:waypoint x="680" y="260" />
+        <di:waypoint x="680" y="1290" />
+        <di:waypoint x="500" y="1290" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="440" y="268" width="180" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G3_P7_di" bpmnElement="Flow_G3_P7">
+        <di:waypoint x="425" y="610" />
+        <di:waypoint x="780" y="610" />
+        <di:waypoint x="780" y="1310" />
+        <di:waypoint x="500" y="1310" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="440" y="618" width="180" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G4_P7_di" bpmnElement="Flow_G4_P7">
+        <di:waypoint x="425" y="835" />
+        <di:waypoint x="880" y="835" />
+        <di:waypoint x="880" y="1330" />
+        <di:waypoint x="500" y="1330" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="440" y="843" width="180" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G6_Reframe_di" bpmnElement="Flow_G6_Reframe">
+        <di:waypoint x="425" y="1060" />
+        <di:waypoint x="980" y="1060" />
+        <di:waypoint x="980" y="1065" />
+        <di:waypoint x="1020" y="1065" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="440" y="1068" width="180" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Reframe_Restart_di" bpmnElement="Flow_Reframe_Restart">
+        <di:waypoint x="1130" y="1110" />
+        <di:waypoint x="1130" y="1170" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Restart_P1_di" bpmnElement="Flow_Restart_P1">
+        <di:waypoint x="1130" y="1220" />
+        <di:waypoint x="1130" y="1260" />
+        <di:waypoint x="1320" y="1260" />
+        <di:waypoint x="1320" y="150" />
+        <di:waypoint x="500" y="150" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1325" y="1120" width="180" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Restart_P1Alternative_di" bpmnElement="Flow_Restart_P1Alternative">
+        <di:waypoint x="1105" y="1195" />
+        <di:waypoint x="980" y="1195" />
+        <di:waypoint x="980" y="725" />
+        <di:waypoint x="1020" y="725" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="985" y="930" width="180" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P1Alternative_P2_di" bpmnElement="Flow_P1Alternative_P2">
+        <di:waypoint x="1130" y="685" />
+        <di:waypoint x="1130" y="375" />
+        <di:waypoint x="500" y="375" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Restart_Unresolved_di" bpmnElement="Flow_Restart_Unresolved">
+        <di:waypoint x="1155" y="1195" />
+        <di:waypoint x="1420" y="1195" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1170" y="1203" width="180" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G7_P1_di" bpmnElement="Flow_G7_P1">
+        <di:waypoint x="375" y="1420" />
+        <di:waypoint x="140" y="1420" />
+        <di:waypoint x="140" y="150" />
+        <di:waypoint x="300" y="150" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="145" y="1380" width="180" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G7_Pending_di" bpmnElement="Flow_G7_Pending">
+        <di:waypoint x="425" y="1420" />
+        <di:waypoint x="680" y="1420" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="440" y="1428" width="180" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Pending_Evidence_di" bpmnElement="Flow_Pending_Evidence">
+        <di:waypoint x="780" y="1460" />
+        <di:waypoint x="780" y="1535" />
+        <di:waypoint x="500" y="1535" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="795" y="1468" width="180" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
