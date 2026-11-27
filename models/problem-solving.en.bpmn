@@ -1,0 +1,209 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_TRIZ" targetNamespace="https://github.com/kda7889/triz/models">
+  <bpmn:process id="Process_TRIZ" name="TRIZ problem solving" isExecutable="false">
+    <bpmn:documentation>Descriptive learning model, not executable. Sources and method: https://github.com/kda7889/triz . Stable IDs shared by translated views. Owner, analyst and tester may be one person. Decision labels are human judgments, not executable expressions.</bpmn:documentation>
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="Lane_0" name="Problem owner">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Frame</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Select</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Record</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_1" name="Analyst">
+        <bpmn:flowNodeRef>Model</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Options</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Revise</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Stop</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_2" name="Test participant">
+        <bpmn:flowNodeRef>Test</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Assess</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Problem">
+      <bpmn:outgoing>Flow_Start_Frame</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Frame" name="Define outcome and constraints">
+      <bpmn:incoming>Flow_Start_Frame</bpmn:incoming>
+      <bpmn:outgoing>Flow_Frame_Model</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Model" name="Build the problem model">
+      <bpmn:incoming>Flow_Frame_Model</bpmn:incoming>
+      <bpmn:outgoing>Flow_Model_Options</bpmn:outgoing>
+      <bpmn:incoming>Flow_Revise_Model</bpmn:incoming>
+    </bpmn:task>
+    <bpmn:task id="Options" name="Develop alternatives">
+      <bpmn:incoming>Flow_Model_Options</bpmn:incoming>
+      <bpmn:outgoing>Flow_Options_Select</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Select" name="Select a test">
+      <bpmn:incoming>Flow_Options_Select</bpmn:incoming>
+      <bpmn:outgoing>Flow_Select_Test</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Test" name="Run the test">
+      <bpmn:incoming>Flow_Select_Test</bpmn:incoming>
+      <bpmn:outgoing>Flow_Test_Assess</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Assess" name="Requirements met?" default="Flow_Assess_Revise">
+      <bpmn:incoming>Flow_Test_Assess</bpmn:incoming>
+      <bpmn:outgoing>Flow_Assess_Record</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Assess_Revise</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Record" name="Record the decision">
+      <bpmn:incoming>Flow_Assess_Record</bpmn:incoming>
+      <bpmn:outgoing>Flow_Record_End</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End" name="Decision adopted">
+      <bpmn:incoming>Flow_Record_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="Revise" name="Revise the model?" default="Flow_Revise_Stop">
+      <bpmn:incoming>Flow_Assess_Revise</bpmn:incoming>
+      <bpmn:outgoing>Flow_Revise_Model</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Revise_Stop</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Stop" name="Stop work">
+      <bpmn:incoming>Flow_Revise_Stop</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_Start_Frame" sourceRef="Start" targetRef="Frame" name="" />
+    <bpmn:sequenceFlow id="Flow_Frame_Model" sourceRef="Frame" targetRef="Model" name="" />
+    <bpmn:sequenceFlow id="Flow_Model_Options" sourceRef="Model" targetRef="Options" name="" />
+    <bpmn:sequenceFlow id="Flow_Options_Select" sourceRef="Options" targetRef="Select" name="" />
+    <bpmn:sequenceFlow id="Flow_Select_Test" sourceRef="Select" targetRef="Test" name="" />
+    <bpmn:sequenceFlow id="Flow_Test_Assess" sourceRef="Test" targetRef="Assess" name="" />
+    <bpmn:sequenceFlow id="Flow_Assess_Record" sourceRef="Assess" targetRef="Record" name="Yes" />
+    <bpmn:sequenceFlow id="Flow_Record_End" sourceRef="Record" targetRef="End" name="" />
+    <bpmn:sequenceFlow id="Flow_Assess_Revise" sourceRef="Assess" targetRef="Revise" name="No" />
+    <bpmn:sequenceFlow id="Flow_Revise_Model" sourceRef="Revise" targetRef="Model" name="Yes" />
+    <bpmn:sequenceFlow id="Flow_Revise_Stop" sourceRef="Revise" targetRef="Stop" name="No" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_TRIZ">
+    <bpmndi:BPMNPlane id="Plane_TRIZ" bpmnElement="Process_TRIZ">
+      <bpmndi:BPMNShape id="Lane_0_di" bpmnElement="Lane_0" isHorizontal="true">
+        <dc:Bounds x="40" y="55" width="1660" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true">
+        <dc:Bounds x="40" y="255" width="1660" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true">
+        <dc:Bounds x="40" y="455" width="1660" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="100" y="137" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="62" y="185" width="125" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Frame_di" bpmnElement="Frame">
+        <dc:Bounds x="190" y="113" width="150" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Model_di" bpmnElement="Model">
+        <dc:Bounds x="390" y="313" width="150" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Options_di" bpmnElement="Options">
+        <dc:Bounds x="590" y="313" width="150" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Select_di" bpmnElement="Select">
+        <dc:Bounds x="790" y="113" width="150" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Test_di" bpmnElement="Test">
+        <dc:Bounds x="990" y="513" width="150" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Assess_di" bpmnElement="Assess" isMarkerVisible="true">
+        <dc:Bounds x="1210" y="530" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1172" y="592" width="125" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Record_di" bpmnElement="Record">
+        <dc:Bounds x="1390" y="113" width="150" height="84" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_di" bpmnElement="End">
+        <dc:Bounds x="1600" y="137" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1562" y="185" width="125" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Revise_di" bpmnElement="Revise" isMarkerVisible="true">
+        <dc:Bounds x="1210" y="330" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1070" y="410" width="150" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Stop_di" bpmnElement="Stop">
+        <dc:Bounds x="1420" y="337" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1382" y="385" width="125" height="42" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_Start_Frame_di" bpmnElement="Flow_Start_Frame">
+        <di:waypoint x="136" y="155" />
+        <di:waypoint x="190" y="155" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Frame_Model_di" bpmnElement="Flow_Frame_Model">
+        <di:waypoint x="340" y="155" />
+        <di:waypoint x="365" y="155" />
+        <di:waypoint x="365" y="355" />
+        <di:waypoint x="390" y="355" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Model_Options_di" bpmnElement="Flow_Model_Options">
+        <di:waypoint x="540" y="355" />
+        <di:waypoint x="590" y="355" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Options_Select_di" bpmnElement="Flow_Options_Select">
+        <di:waypoint x="740" y="355" />
+        <di:waypoint x="765" y="355" />
+        <di:waypoint x="765" y="155" />
+        <di:waypoint x="790" y="155" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Select_Test_di" bpmnElement="Flow_Select_Test">
+        <di:waypoint x="940" y="155" />
+        <di:waypoint x="965" y="155" />
+        <di:waypoint x="965" y="555" />
+        <di:waypoint x="990" y="555" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Test_Assess_di" bpmnElement="Flow_Test_Assess">
+        <di:waypoint x="1140" y="555" />
+        <di:waypoint x="1210" y="555" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Assess_Record_di" bpmnElement="Flow_Assess_Record">
+        <di:waypoint x="1260" y="555" />
+        <di:waypoint x="1555" y="555" />
+        <di:waypoint x="1555" y="235" />
+        <di:waypoint x="1465" y="235" />
+        <di:waypoint x="1465" y="197" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1270" y="527" width="45" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Record_End_di" bpmnElement="Flow_Record_End">
+        <di:waypoint x="1540" y="155" />
+        <di:waypoint x="1600" y="155" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Assess_Revise_di" bpmnElement="Flow_Assess_Revise">
+        <di:waypoint x="1235" y="530" />
+        <di:waypoint x="1235" y="380" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1245" y="502" width="45" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Revise_Model_di" bpmnElement="Flow_Revise_Model">
+        <di:waypoint x="1210" y="355" />
+        <di:waypoint x="1170" y="355" />
+        <di:waypoint x="1170" y="265" />
+        <di:waypoint x="465" y="265" />
+        <di:waypoint x="465" y="313" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1145" y="327" width="45" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Revise_Stop_di" bpmnElement="Flow_Revise_Stop">
+        <di:waypoint x="1260" y="355" />
+        <di:waypoint x="1420" y="355" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1270" y="327" width="45" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "TRIZ"
+  short_description: "Turn conflicting requirements into testable solutions"
+  default_prompt: "Use $triz to frame my problem, explore solution mechanisms, and design a practical test."
